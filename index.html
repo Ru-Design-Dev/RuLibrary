@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Books I've read</title>
-<meta name="claude:search" content="A personal reading library shown as an illustrated wooden bookcase, one shelf per year, where each spine opens that book's notes, highlights and what other readers thought. Below, wood-panelled charts show the reading timeline, the themes read most, a map of ideas with links between books, and how complete the notes are. Like a reading log, book journal or Goodreads shelf.">
+<meta name="claude:search" content="A personal reading library shown as an illustrated wooden bookcase, with a Venn diagram of how books overlap across themes, one shelf per year, where each spine opens that book's notes, highlights and what other readers thought. Below, wood-panelled charts show the reading timeline, the themes read most, a map of ideas with links between books, and how complete the notes are. Like a reading log, book journal or Goodreads shelf.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -97,7 +97,32 @@ svg text{paint-order:stroke;stroke:#1d1511;stroke-width:4px;stroke-linejoin:roun
 .sheet a{color:var(--red);font-weight:600}
 .pills{display:flex;flex-wrap:wrap;gap:6px}.pills span{font-size:13px;border-radius:6px;padding:3px 8px;background:var(--track)}
 .scrim{position:fixed;inset:0;background:#0006;z-index:14}
-@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.mapgrid{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.vchip{display:inline-flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:var(--ink);background:var(--track);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:38px}
+.vchip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.vchip small{color:var(--mute);font-size:12px}
+.vchip[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 16%,var(--track))}
+.vchip[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.vfig{position:relative;height:clamp(330px,56vw,540px)}.vfig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.vstrip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vstrip button{text-align:left;font:500 13px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.vstrip button[aria-pressed=true]{background:var(--track);border-color:var(--brass)}
+.vstrip button b{font-variant-numeric:tabular-nums}
+.vstrip .dots{display:inline-flex;gap:2px}.vstrip .dots i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.vpanel{border-left:1px solid var(--line);padding-left:22px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.vpanel h4{font:700 21px/1.2 Archivo,sans-serif;margin:0}
+.vpanel .k{font-size:13px;color:var(--mute)}
+.vpanel h5{font:700 13px Inter,sans-serif;color:var(--mute);margin:10px 0 2px}
+.vbooks{display:flex;flex-direction:column}
+.vbooks button{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.vbooks button:hover{color:var(--brass)}
+.vbooks button i{width:10px;height:26px;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff40}
+.vbooks button span small{display:block;color:var(--mute);font-size:12px}
+.vtags{display:flex;flex-wrap:wrap;gap:6px}
+.vtags span{font-size:13px;border-radius:6px;padding:3px 9px;background:var(--track)}
+.vtags span b{color:var(--brass);font-weight:600;margin-left:4px}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}.vpanel{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}.case{grid-template-columns:minmax(0,1fr)}.mapgrid{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
 @media(max-width:600px){.stats{text-align:left}.fig{min-height:380px}.sheet{top:auto;height:86svh;width:100%;border-radius:16px 16px 0 0;transform:translateY(105%)}.thb{grid-template-columns:minmax(0,150px) minmax(0,1fr) 22px}}
 @media(prefers-reduced-motion:reduce){.bk,.sheet{transition:none}}
 </style>
@@ -127,6 +152,15 @@ svg text{paint-order:stroke;stroke:#1d1511;stroke-width:4px;stroke-linejoin:roun
       <div class="card"><h3>When you read</h3><p class="f" id="tlf"></p><div class="tl" id="tl"></div><div class="tlx" id="tlx"></div></div>
       <div class="card"><h3>What you read about</h3><p class="f" id="thf"></p><div id="th"></div></div>
       <div class="card"><h3>How full your notes are</h3><p class="f" id="ntf"></p><div id="nt"></div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="plate"><h2>Where your books overlap</h2></div>
+    <div class="card">
+      <h3 id="vh">How your books are alike, and where they part ways</h3>
+      <p class="f">Pick two or three of your big themes. Each circle holds the books in that theme, and the overlaps show books that live in more than one. Tap any area to see what those books share and where they differ.</p>
+      <div class="vchips" id="vchips"></div>
+      <div class="vgrid"><div><div class="vfig" id="venn"></div><div class="vstrip" id="vstrip"></div></div><div class="vpanel" id="vpanel"></div></div>
     </div>
   </section>
   <p class="foot" id="foot"></p>
@@ -162,7 +196,7 @@ function init(){
   $("case").addEventListener("click",e=>{const b=e.target.closest(".bk");if(b)openBook(b.dataset.id);});
   $("case").addEventListener("pointermove",e=>{const b=e.target.closest(".bk");b?showTip(e,bTip(byId[b.dataset.id])):hideTip();});
   $("case").addEventListener("pointerleave",hideTip);
-  timeline();themes();notes();
+  timeline();themes();notes();vennInit();
   const deg={};D.connections.forEach(c=>{deg[c.a]=(deg[c.a]||0)+1;deg[c.b]=(deg[c.b]||0)+1;});
   sel=Object.keys(deg).sort((a,b)=>deg[b]-deg[a])[0];
   const ro=new ResizeObserver(drawMap);ro.observe($("map"));side();
@@ -230,6 +264,69 @@ function notes(){
   $("nt").addEventListener("pointermove",e=>{const i=e.target.closest("[data-id]");i?showTip(e,bTip(byId[i.dataset.id])):hideTip();});
   $("nt").addEventListener("pointerleave",hideTip);
   $("nt").addEventListener("click",e=>{const i=e.target.closest("[data-id]");if(i)openBook(i.dataset.id);});
+}
+
+const GROUPS={stoicism:["Stoicism & self-mastery","#a78bfa"],mind:["Mind & behaviour","#f472b6"],leadership:["Leadership & influence","#fbbf24"],wealth:["Money & wealth","#34d399"],tech:["Technology & AI","#60a5fa"],history:["History & humanity","#f87171"]};
+const GB={laws48:"leadership history",algo:"mind tech",add:"leadership",behave:"mind history",blink:"mind",bnw:"tech",ccc:"mind history",courage:"stoicism",discipline:"stoicism",edison:"history tech",ego:"stoicism mind",ghbh:"mind",inspired:"leadership tech",life3:"tech history",mandela:"history leadership",mismatch:"leadership",obstacle:"stoicism",omu:"history",readpeople:"mind leadership",rebirth:"stoicism",rtrn:"stoicism leadership",sapiens:"history mind",negotiation:"leadership",stillness:"stoicism mind",bigleap:"mind",doac:"leadership wealth",innovators:"tech history",leader:"leadership",precipice:"history tech",psymoney:"wealth mind",roadahead:"tech",monk:"stoicism mind",tgr:"wealth mind",tfs:"mind",makeitstick:"mind",wtw:"stoicism mind"};
+let vsel=["stoicism","mind","leadership"],vreg=null,vgeo=null;
+const gOf=b=>(GB[b.id]||"").split(" ").filter(Boolean);
+const rkey=ids=>[...ids].sort().join("|");
+const inRegion=(b,ids)=>{const g=gOf(b).filter(x=>vsel.includes(x));return g.length===ids.length&&ids.every(x=>g.includes(x));};
+const regions=()=>{const o=[];for(let m=1;m<1<<vsel.length;m++)o.push(vsel.filter((_,i)=>m&1<<i));return o.sort((a,b)=>a.length-b.length);};
+const rname=ids=>ids.length===vsel.length&&ids.length>1?"All "+ids.length+" themes":ids.length===1?GROUPS[ids[0]][0]+" only":ids.map(x=>GROUPS[x][0]).join(" + ");
+function vennInit(){
+  $("vchips").addEventListener("click",e=>{const c=e.target.closest("[data-g]");if(!c)return;const g=c.dataset.g;
+    if(vsel.includes(g)){if(vsel.length<=2)return;vsel=vsel.filter(x=>x!==g);}else{if(vsel.length>=3)return;vsel=[...vsel,g];}
+    vreg=null;vennAll();});
+  $("vstrip").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){vreg=b.dataset.r.split("|");vennAll();}});
+  $("venn").addEventListener("click",e=>{if(!vgeo)return;const r=$("venn").getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const ids=vgeo.filter(c=>Math.hypot(x-c.x,y-c.y)<=c.r).map(c=>c.g);if(ids.length){vreg=ids;vennAll();}});
+  $("venn").addEventListener("pointermove",e=>{if(!vgeo)return;const r=$("venn").getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const ids=vgeo.filter(c=>Math.hypot(x-c.x,y-c.y)<=c.r).map(c=>c.g);if(!ids.length)return hideTip();const bs=B.filter(b=>inRegion(b,ids));showTip(e,`<b>${esc(rname(ids))}</b><em>${bs.length} book${bs.length===1?"":"s"}${bs.length?": "+bs.slice(0,6).map(b=>esc(b.t)).join(" · ")+(bs.length>6?" …":""):""}</em>`);});
+  $("venn").addEventListener("pointerleave",hideTip);
+  $("vpanel").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openBook(b.dataset.id);});
+  new ResizeObserver(drawVenn).observe($("venn"));
+  // headline: most connected pair of themes
+  let best=null;const ks=Object.keys(GROUPS);for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const n=B.filter(b=>gOf(b).includes(ks[i])&&gOf(b).includes(ks[j])).length;if(!best||n>best[2])best=[ks[i],ks[j],n];}
+  const multi=B.filter(b=>gOf(b).length>1).length;
+  $("vh").textContent=`${multi} of ${B.length} books sit in more than one theme, most often ${GROUPS[best[0]][0].toLowerCase()} with ${GROUPS[best[1]][0].toLowerCase()}`;
+  vennAll();
+}
+function vennAll(){
+  $("vchips").innerHTML=Object.entries(GROUPS).map(([g,[n,c]])=>{const on=vsel.includes(g),dis=!on&&vsel.length>=3;return`<button class="vchip" data-g="${g}" style="--c:${c}" aria-pressed="${on}" aria-disabled="${dis}"><i></i>${n}<small>${B.filter(b=>gOf(b).includes(g)).length}</small></button>`;}).join("");
+  if(!vreg){const rs=regions();vreg=rs.slice().sort((a,b)=>b.length-a.length||B.filter(x=>inRegion(x,b)).length-B.filter(x=>inRegion(x,a)).length).find(r=>B.some(b=>inRegion(b,r)))||rs[0];}
+  $("vstrip").innerHTML=regions().map(r=>`<button data-r="${r.join("|")}" aria-pressed="${rkey(r)===rkey(vreg)}"><span class="dots">${r.map(g=>`<i style="--c:${GROUPS[g][1]}"></i>`).join("")}</span>${esc(rname(r))} <b>${B.filter(b=>inRegion(b,r)).length}</b></button>`).join("");
+  drawVenn();vpanel();
+}
+function drawVenn(){
+  const s=$("venn"),W=s.clientWidth,H=s.clientHeight,n=vsel.length;if(!W)return;
+  let cs;
+  if(n===2){const r=Math.min(W/3.3,H/2.5);cs=[{x:W/2-r*.6,y:H/2,r},{x:W/2+r*.6,y:H/2,r}];}
+  else{const r=Math.min(W/3.25,(H-52)/2.93),d=r*.62,cy=26+r*1.31;cs=[{x:W/2-d*.866,y:cy-d*.5,r},{x:W/2+d*.866,y:cy-d*.5,r},{x:W/2,y:cy+d,r}];}
+  cs.forEach((c,i)=>c.g=vsel[i]);vgeo=cs;
+  const cx=cs.reduce((a,c)=>a+c.x,0)/n,cy=cs.reduce((a,c)=>a+c.y,0)/n,R=cs[0].r;
+  const pt=ids=>{if(ids.length===n)return[cx,cy];const sub=cs.filter(c=>ids.includes(c.g));let mx=sub.reduce((a,c)=>a+c.x,0)/sub.length,my=sub.reduce((a,c)=>a+c.y,0)/sub.length;let dx=mx-cx,dy=my-cy;const L=Math.hypot(dx,dy)||1;const push=ids.length===1?(n===2?R*.42:R*.5):R*.22;return[mx+dx/L*push,my+dy/L*push];};
+  let o=`<defs>${cs.map((c,i)=>`<clipPath id="vc${i}"><circle cx="${c.x}" cy="${c.y}" r="${c.r}"/></clipPath>`).join("")}<mask id="vex"><rect width="${W}" height="${H}" fill="#fff"/>${cs.filter(c=>!vreg.includes(c.g)).map(c=>`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="#000"/>`).join("")}</mask></defs>`;
+  o+=cs.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="${GROUPS[c.g][1]}" fill-opacity=".13"/>`).join("");
+  let hl=`<rect width="${W}" height="${H}" fill="#ffe2a8" fill-opacity=".22" mask="url(#vex)"/>`;cs.forEach((c,i)=>{if(vreg.includes(c.g))hl=`<g clip-path="url(#vc${i})">${hl}</g>`;});o+=hl;
+  o+=cs.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="none" stroke="${GROUPS[c.g][1]}" stroke-width="${vreg.includes(c.g)?2.6:1.6}"/>`).join("");
+  regions().forEach(r=>{const[x,y]=pt(r),k=B.filter(b=>inRegion(b,r)).length,on=rkey(r)===rkey(vreg);o+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="${W<480?22:28}" font-weight="800" font-family="Archivo,sans-serif" fill="${k?"var(--ink)":"var(--mute)"}" opacity="${k?1:.6}">${k}</text>${W<480?"":`<text x="${x}" y="${y+20}" text-anchor="middle" font-size="12" fill="var(--mute)">${k===1?"book":"books"}</text>`}`;});
+  cs.forEach(c=>{let dx=c.x-cx,dy=c.y-cy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;let lx=c.x+dx*(c.r*.98),ly=c.y+dy*(c.r*.98);const below=dy>.5;ly=below?Math.min(H-8,c.y+c.r+18):Math.max(16,c.y-c.r-10);lx=n===3&&!below?c.x+dx*c.r*.35:c.x;
+    const anc=below?"middle":(c.x<W/2?"start":"end");if(!below)lx=c.x<W/2?Math.max(4,c.x-c.r*.9):Math.min(W-4,c.x+c.r*.9);
+    o+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${W<480?13:14}" font-weight="700" fill="${GROUPS[c.g][1]}">${esc(GROUPS[c.g][0])}</text>`;});
+  s.innerHTML=`<svg role="img" aria-label="Venn diagram of books across selected themes">${o}</svg>`;
+}
+function vpanel(){
+  const bs=B.filter(b=>inRegion(b,vreg));
+  const ct={};bs.forEach(b=>b.th.forEach(t=>ct[t]=(ct[t]||0)+1));
+  const shared=Object.entries(ct).filter(([,v])=>v>1).sort((a,b)=>b[1]-a[1]);
+  const solo=bs.map(b=>[b,b.th.filter(t=>ct[t]===1)]).filter(([,t])=>t.length);
+  const others=Object.keys(GROUPS).filter(g=>!vsel.includes(g));
+  const also=others.map(g=>[g,bs.filter(b=>gOf(b).includes(g)).length]).filter(([,k])=>k);
+  $("vpanel").innerHTML=`<span class="k">${vreg.map(g=>`<span style="color:${GROUPS[g][1]}">●</span>`).join(" ")} ${bs.length} book${bs.length===1?"":"s"}</span><h4>${esc(rname(vreg))}</h4>`+
+   (bs.length?`<h5>Books here</h5><div class="vbooks">${bs.map(b=>`<button data-id="${b.id}"><i style="--c:${b.col}"></i><span>${esc(b.t)}<small>${esc(b.a)}</small></span></button>`).join("")}</div>`+
+   (bs.length>1?`<h5>What they have in common</h5>${shared.length?`<div class="vtags">${shared.slice(0,8).map(([t,v])=>`<span>${esc(D.themes[t]||t)}<b>${v}</b></span>`).join("")}</div>`:`<p class="k">No smaller theme is shared by two of these books, so they agree only on the big theme.</p>`}`:"")+
+   (solo.length?`<h5>${bs.length>1?"Where they differ":"What it brings"}</h5><div class="vtags">${solo.slice(0,8).map(([b,t])=>`<span>${esc(b.t.length>22?b.t.slice(0,20)+"…":b.t)}: ${t.map(x=>esc(D.themes[x]||x)).join(", ")}</span>`).join("")}</div>`:"")+
+   (also.length?`<h5>Also reach into</h5><div class="vtags">${also.map(([g,k])=>`<span><span style="color:${GROUPS[g][1]}">●</span> ${esc(GROUPS[g][0])}<b>${k}</b></span>`).join("")}</div>`:"")
+   :`<p class="k">No books sit in exactly this overlap. Try another area or theme.</p>`);
 }
 
 function openBook(id){
